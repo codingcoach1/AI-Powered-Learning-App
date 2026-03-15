@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Display name" },
+        "email": { "type": "string", "description": "Email address" },
+        "photoURL": { "type": "string", "description": "Profile photo URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation date" },
+        "totalQuizzesAttempted": { "type": "integer", "description": "Count of quizzes completed" }
+      },
+      "required": ["uid", "name", "email", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "A quiz generated from study material",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "topic": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sourceText": { "type": "string" },
+        "sourceImageUrl": { "type": "string" }
+      },
+      "required": ["userId", "topic", "createdAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "A single multiple-choice question",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quizId": { "type": "string" },
+        "text": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" }
+      },
+      "required": ["quizId", "text", "options", "correctAnswer"]
+    },
+    "Result": {
+      "title": "Result",
+      "description": "The outcome of a quiz attempt",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "quizId": { "type": "string" },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "wrongAnswers": { "type": "integer" },
+        "studentAnswers": { "type": "object", "description": "Map of questionId to selected option" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "timeTaken": { "type": "integer", "description": "Time in seconds" }
+      },
+      "required": ["userId", "quizId", "score", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Generated quizzes"
+    },
+    "/quizzes/{quizId}/questions/{questionId}": {
+      "schema": "Question",
+      "description": "Questions for a specific quiz"
+    },
+    "/results/{resultId}": {
+      "schema": "Result",
+      "description": "Quiz attempt results"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Smart Quiz AI",
+  "description": "An AI-powered study application that converts study notes into interactive quizzes with explanations.",
+  "requestFramePermissions": ["camera"]
+}
